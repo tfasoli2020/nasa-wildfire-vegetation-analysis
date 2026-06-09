@@ -157,6 +157,22 @@ nasa-wildfire-vegetation-analysis/
 
 ---
 
+## Results Gallery
+
+Outputs generated from the 2021 Dixie Fire FIRMS archive (VIIRS S-NPP, July–October 2021).
+
+![Fire detections static map](outputs/figures/fire_detections_static_map.png)
+
+![Fire detections time series](outputs/figures/fire_detections_timeseries.png)
+
+![Detections by confidence](outputs/figures/detections_by_confidence.png)
+
+![Fire Radiative Power time series](outputs/figures/fire_radiative_power_timeseries.png)
+
+![Brightness distribution](outputs/figures/brightness_distribution.png)
+
+---
+
 ## How to Run
 
 ### 1. Clone the repository
@@ -228,22 +244,6 @@ To enable the NDVI vegetation analysis extension (notebook Section 10):
 
 ---
 
-## Resume-Ready Project Description
-
-**NASA FIRMS Wildfire Activity Analysis — Dixie Fire Case Study** | June 2026
-
-- Built a Python-based geospatial analysis project using NASA FIRMS active fire detection data to analyze the spatial and temporal progression of the 2021 Dixie Fire — the largest single wildfire in California history.
-- Processed satellite-derived wildfire observations using pandas, GeoPandas, and folium-based mapping, generating fire detection maps, daily activity trends, confidence summaries, brightness temperature analysis, and Fire Radiative Power visualizations.
-- Documented limitations of active fire detection data while connecting the workflow to NASA Earth observation applications in wildland fire monitoring, disasters, and environmental analysis.
-
----
-
-## Application / Essay Talking Point
-
-> "As I prepared to apply for NASA EarthRISE, I wanted to connect my background in AI, cybersecurity, and Python-based data analysis with NASA Earth science applications. To do that, I built a focused Earth observation project using NASA FIRMS active fire detections to analyze the spatial and temporal progression of the 2021 Dixie Fire. The project helped me gain practical experience with satellite-derived fire monitoring data, geospatial analysis workflows, and the real-world limitations of active fire detection systems — while showing how my technical background can support applied Earth science research."
-
----
-
 ## Limitations
 
 - FIRMS active fire detections are not equivalent to burned area boundaries
@@ -259,4 +259,4 @@ MIT License. See [LICENSE](LICENSE) for details.
 
 ---
 
-*Built as a portfolio project for the NASA EarthRISE program application.*
+*Built as a portfolio project focused on NASA Earth observation data and wildfire monitoring.*
