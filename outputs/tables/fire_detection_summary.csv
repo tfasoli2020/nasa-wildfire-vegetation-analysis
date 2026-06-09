@@ -1,0 +1,2 @@
+study_area,total_detections,date_start,date_end,days_with_detections,bbox_min_lon,bbox_min_lat,bbox_max_lon,bbox_max_lat,detections_snpp,frp_mean_mw,frp_median_mw,frp_max_mw,frp_total_mw,brightness_mean_k,brightness_median_k,brightness_max_k
+2021 Dixie Fire — Northern California,60720,2021-07-14,2021-10-17,87,-121.905,39.468,-120.15,40.9233,60720,26.09,5.33,2817.33,1584324.4,330.21,330.99,367.0

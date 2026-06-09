@@ -1,0 +1,262 @@
+# NASA FIRMS Wildfire Activity Analysis — Dixie Fire Case Study
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
+[![NASA FIRMS](https://img.shields.io/badge/NASA-FIRMS-red)](https://firms.modaps.eosdis.nasa.gov/)
+[![No GEE Required](https://img.shields.io/badge/Google%20Earth%20Engine-optional-lightgrey)](https://earthengine.google.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+---
+
+This project uses NASA FIRMS active fire detection data to analyze the spatial and temporal progression of wildfire activity during the 2021 Dixie Fire. **The primary FIRMS-only workflow does not require Google Earth Engine, Google Cloud, or billing information.**
+
+An optional Advanced Extension (notebook Section 10) adds MODIS NDVI vegetation analysis via Google Earth Engine for users who have Earth Engine project access.
+
+---
+
+## Research Question
+
+> **How did active fire detections evolve spatially and temporally during the 2021 Dixie Fire based on NASA FIRMS satellite observations?**
+
+---
+
+## Connection to NASA EarthRISE
+
+This project was designed as a focused Earth observation portfolio project to build practical experience with NASA Earthdata, satellite-based fire monitoring, and geospatial analysis workflows. It connects my background in Python, data analysis, APIs, and applied AI with NASA-relevant domains such as **disasters**, **wildland fire**, **ecological conservation**, and **environmental monitoring**.
+
+I am not claiming remote sensing expertise. I am demonstrating that I can apply technical skills to real NASA Earth observation datasets, understand what the data measures, and build reproducible analysis pipelines.
+
+---
+
+## Study Area: 2021 Dixie Fire — Northern California
+
+The **2021 Dixie Fire** ignited July 13, 2021 in Plumas County, California and became the **largest single wildfire in California history**, burning approximately **963,000 acres** across five counties before full containment on October 25, 2021.
+
+| Analysis Window | Date Range |
+|----------------|------------|
+| Fire detection window | July 13 – October 25, 2021 |
+| Study area bounding box | −121.8°W to −120.3°W, 39.6°N to 40.8°N |
+
+---
+
+## Data Sources
+
+| Dataset | Source | Description |
+|---------|--------|-------------|
+| **FIRMS Active Fire Detections** | [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/) | MODIS/VIIRS satellite fire detections with location, brightness temperature, FRP, confidence, and satellite/instrument metadata |
+| MODIS MOD13Q1 NDVI *(optional)* | [Google Earth Engine](https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MOD13Q1) | 16-day NDVI composites at 250m — used only in the optional GEE extension |
+
+---
+
+## Tools and Technologies
+
+| Category | Tools |
+|----------|-------|
+| Language | Python 3.10+ |
+| Geospatial analysis | `geopandas`, `shapely` |
+| Data processing | `pandas`, `numpy` |
+| Visualization | `matplotlib`, `folium` |
+| Interactive maps | `folium` (primary), `geemap` (optional GEE extension) |
+| Environment | `python-dotenv`, `jupyter` |
+| Satellite data (optional) | `earthengine-api`, `geemap` |
+
+---
+
+## Methodology
+
+```
+1. Download NASA FIRMS archive CSV  →  data/raw/firms_active_fire.csv
+              │
+              ▼
+2. Load, filter, and parse detections
+   (date range, bounding box, confidence threshold)
+              │
+              ▼
+3. Convert to GeoDataFrame; derive study area bounding box
+              │
+         ┌────┴────────────────────────────────────────────────┐
+         ▼                                                     ▼
+4a. Spatial analysis                               4b. Temporal analysis
+    Static scatter map (FRP colormap)                  Daily detection count
+    Interactive folium map (HTML)                      Daily mean/max FRP
+                                                       Activity peaks
+         └────┬────────────────────────────────────────────────┘
+              │
+              ▼
+5. Detection quality analysis
+   Confidence breakdown (Low / Nominal / High)
+   Brightness temperature distribution
+   Brightness vs. FRP scatter
+              │
+              ▼
+6. Save outputs: figures, HTML maps, CSV tables
+```
+
+---
+
+## Repository Structure
+
+```
+nasa-wildfire-vegetation-analysis/
+│
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── .env.example
+├── LICENSE
+│
+├── notebooks/
+│   └── NASA_FIRMS_Wildfire_Activity_Analysis.ipynb  ← Main notebook
+│
+├── src/
+│   ├── firms_loader.py        ← FIRMS CSV/API loading and filtering
+│   ├── gee_ndvi.py            ← GEE NDVI functions (optional extension)
+│   ├── geospatial_utils.py    ← Bounding box, GeoDataFrame utilities
+│   ├── visualization.py       ← Static figures + folium interactive map
+│   └── analysis.py            ← Summary tables and statistics
+│
+├── data/
+│   ├── raw/                   ← Place FIRMS CSV here (not committed)
+│   ├── processed/             ← Generated by notebook (not committed)
+│   └── README.md              ← Download instructions
+│
+├── outputs/
+│   ├── maps/                  ← Interactive HTML maps
+│   ├── figures/               ← Static PNG charts
+│   └── tables/                ← CSV summary tables
+│
+└── docs/
+    └── project_summary.md     ← Resume bullets and application language
+```
+
+---
+
+## Key Outputs
+
+### Maps
+
+| File | Description |
+|------|-------------|
+| `outputs/maps/firms_fire_detections_map.html` | Interactive folium map — fire detection points on satellite/dark basemap, click for details |
+
+### Figures
+
+| File | Description |
+|------|-------------|
+| `outputs/figures/fire_detections_static_map.png` | Scatter map of all detections colored by FRP |
+| `outputs/figures/fire_detections_timeseries.png` | Daily detection count + mean FRP over the fire season |
+| `outputs/figures/fire_radiative_power_timeseries.png` | Dedicated FRP chart with mean, max, and detection count |
+| `outputs/figures/detections_by_confidence.png` | Bar chart of detections by confidence level (Low/Nominal/High) |
+| `outputs/figures/brightness_distribution.png` | Brightness temperature histogram + brightness vs. FRP scatter |
+
+### Tables
+
+| File | Description |
+|------|-------------|
+| `outputs/tables/fire_detection_summary.csv` | Overall summary statistics for the analysis |
+| `outputs/tables/daily_fire_activity.csv` | Per-day detection count, mean/max FRP, brightness stats |
+
+---
+
+## How to Run
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/tfasoli2020/nasa-wildfire-vegetation-analysis.git
+cd nasa-wildfire-vegetation-analysis
+```
+
+### 2. Create and activate a virtual environment
+
+```bash
+# macOS / Linux
+python -m venv .venv
+source .venv/bin/activate
+
+# Windows
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+> **Do not commit your `.venv/` folder.** It is excluded by `.gitignore`, but double-check before your first `git add`.
+
+### 4. Download the FIRMS archive CSV
+
+1. Go to [https://firms.modaps.eosdis.nasa.gov/download/](https://firms.modaps.eosdis.nasa.gov/download/)
+2. Select: **VIIRS S-NPP**, **USA (contiguous)**, **July 1 – October 31, 2021**
+3. Save as: `data/raw/firms_active_fire.csv`
+
+See `data/README.md` for full instructions.
+
+> **That's it.** No Google account, no credit card, no API key required for the primary analysis.
+
+### 5. Run the notebook
+
+```bash
+jupyter notebook notebooks/NASA_FIRMS_Wildfire_Activity_Analysis.ipynb
+```
+
+### 6. View outputs
+
+```
+outputs/maps/     ← Open HTML files in any browser
+outputs/figures/  ← PNG charts
+outputs/tables/   ← CSV summary data
+```
+
+---
+
+## Optional: Google Earth Engine NDVI Extension
+
+To enable the NDVI vegetation analysis extension (notebook Section 10):
+
+1. Register at [https://signup.earthengine.google.com/](https://signup.earthengine.google.com/)
+2. Install the GEE extension dependencies:
+   ```bash
+   pip install -r requirements-gee.txt
+   ```
+3. Authenticate: `earthengine authenticate`
+4. In the notebook, set `ENABLE_GEE_EXTENSION = True`
+
+> The optional Google Earth Engine extension requires Earth Engine project access and may require additional Google Cloud setup. The primary FIRMS-only workflow does not require Google Earth Engine, Google Cloud, or billing information.
+
+---
+
+## Resume-Ready Project Description
+
+**NASA FIRMS Wildfire Activity Analysis — Dixie Fire Case Study** | June 2026
+
+- Built a Python-based geospatial analysis project using NASA FIRMS active fire detection data to analyze the spatial and temporal progression of the 2021 Dixie Fire — the largest single wildfire in California history.
+- Processed satellite-derived wildfire observations using pandas, GeoPandas, and folium-based mapping, generating fire detection maps, daily activity trends, confidence summaries, brightness temperature analysis, and Fire Radiative Power visualizations.
+- Documented limitations of active fire detection data while connecting the workflow to NASA Earth observation applications in wildland fire monitoring, disasters, and environmental analysis.
+
+---
+
+## Application / Essay Talking Point
+
+> "As I prepared to apply for NASA EarthRISE, I wanted to connect my background in AI, cybersecurity, and Python-based data analysis with NASA Earth science applications. To do that, I built a focused Earth observation project using NASA FIRMS active fire detections to analyze the spatial and temporal progression of the 2021 Dixie Fire. The project helped me gain practical experience with satellite-derived fire monitoring data, geospatial analysis workflows, and the real-world limitations of active fire detection systems — while showing how my technical background can support applied Earth science research."
+
+---
+
+## Limitations
+
+- FIRMS active fire detections are not equivalent to burned area boundaries
+- Cloud cover, smoke, and satellite viewing geometry cause missed detections
+- VIIRS active fire detections are satellite thermal detections, not fine-scale ground perimeters; fine-scale fire structure is not fully resolved
+- This is a portfolio-scale technical demonstration, not a peer-reviewed scientific analysis
+
+---
+
+## License
+
+MIT License. See [LICENSE](LICENSE) for details.
+
+---
+
+*Built as a portfolio project for the NASA EarthRISE program application.*

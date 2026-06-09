@@ -1,0 +1,13 @@
+# Optional Google Earth Engine extension
+# Install with: pip install -r requirements-gee.txt
+#
+# The optional Google Earth Engine extension requires Earth Engine project
+# access and may require additional Google Cloud setup.
+# The primary FIRMS-only workflow does not require these packages.
+#
+# Install requirements.txt first, then this file:
+#   pip install -r requirements.txt
+#   pip install -r requirements-gee.txt
+
+earthengine-api>=0.1.370
+geemap>=0.29.0
